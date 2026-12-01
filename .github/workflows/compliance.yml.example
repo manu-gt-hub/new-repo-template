@@ -1,7 +1,10 @@
 name: Compliance
 
-# Opt-in: set the repository variable COMPLIANCE_ENABLED=true once compliance.yml is
-# filled and manu-gt-hub/compliance-hub exists. Until then every job is skipped.
+# To enable: rename this file to compliance.yml, fill compliance.yml and set the repository
+# variable COMPLIANCE_ENABLED=true. Kept as .example because GitHub resolves the reusable
+# workflow below when it reads the file, before any `if:`: in a repository that cannot use
+# manu-gt-hub/compliance-hub (e.g. a public one, while compliance-hub is private) every run
+# fails with "workflow was not found".
 
 on:
   pull_request:
