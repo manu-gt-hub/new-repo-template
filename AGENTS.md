@@ -38,7 +38,7 @@ compliance.yml            compliance profile: facts about the project, read by c
 scripts/check.sh          lint / format / test commands (used by pre-commit and CI)
 .githooks/                pre-commit (secrets + check.sh), commit-msg (Conventional Commits)
 .github/workflows/ci.yml  runs scripts/check.sh on push and PR
-.github/workflows/compliance.yml  opt-in compliance evaluation (PR, weekly, on rule updates)
+.github/workflows/compliance.yml.example  opt-in compliance evaluation (rename to .yml to enable)
 ```
 
 ## Project-specific rules
