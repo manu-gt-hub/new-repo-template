@@ -3,7 +3,7 @@ name: Compliance
 # To enable: rename this file to compliance.yml, fill compliance.yml and set the repository
 # variable COMPLIANCE_ENABLED=true. Kept as .example because GitHub resolves the reusable
 # workflow below when it reads the file, before any `if:`: in a repository that cannot use
-# manu-gt-hub/compliance-hub (e.g. a public one, while compliance-hub is private) every run
+# manu-gt-hub/governance-hub (e.g. a public one, while governance-hub is private) every run
 # fails with "workflow was not found".
 
 on:
@@ -12,7 +12,7 @@ on:
   schedule:
     - cron: "17 6 * * 1"   # weekly re-check against the latest rules (Monday 06:17 UTC)
   repository_dispatch:
-    types: [compliance-rules-updated]   # sent by compliance-hub when a rule changes
+    types: [compliance-rules-updated]   # sent by governance-hub when a rule changes
 
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
   evaluate:
     if: vars.COMPLIANCE_ENABLED == 'true'
     needs: profile
-    uses: manu-gt-hub/compliance-hub/.github/workflows/evaluate.yml@v1
+    uses: manu-gt-hub/governance-hub/.github/workflows/evaluate-compliance.yml@v1
     with:
       profile: compliance.yml
     secrets: inherit

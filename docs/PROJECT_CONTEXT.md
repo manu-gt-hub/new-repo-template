@@ -22,6 +22,7 @@
 - **Access control (who can do what):** TODO
 - **Cost limits:** TODO
 - **Compliance:** see [compliance.yml](../compliance.yml) (must be filled)
+- **Architecture profile:** see [architecture.yml](../architecture.yml) (must be filled)
 - **Other (performance, UI…):** TODO
 
 ## Decisions
