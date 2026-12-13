@@ -12,7 +12,7 @@ on:
   schedule:
     - cron: "29 6 1 * *"   # monthly re-check against the catalog (1st of the month, 06:29 UTC)
   repository_dispatch:
-    types: [architecture-catalog-updated]   # sent by governance-hub when the catalog changes
+    types: [architecture-catalog-updated]   # reserved: governance-hub does NOT send it yet (planned)
 
 permissions:
   contents: read

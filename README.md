@@ -27,7 +27,7 @@ Minimal starting point for AI-assisted projects: agent rules, a project context 
 | `.githooks/` | `pre-commit` (blocks commits on main, secrets, failing checks), `commit-msg` (Conventional Commits) |
 | `.github/workflows/ci.yml` | Runs `scripts/check.sh` on pushes to main and on PRs |
 | `.github/workflows/compliance.yml.example` | Opt-in compliance evaluation on PRs, weekly and when the rules change; rename to `.yml` to enable |
-| `.github/workflows/architecture.yml.example` | Opt-in architecture radar monthly, on demand and when the catalog changes; rename to `.yml` to enable |
+| `.github/workflows/architecture.yml.example` | Opt-in architecture radar monthly and on demand; rename to `.yml` to enable |
 | `scripts/compliance-profile-check.sh` | Warns if `compliance.yml` is unfilled, stale or contradicts the code |
 | `.claude/settings.json` | Claude Code guardrails (no force-push, no `--no-verify`, no reading `.env`) |
 
