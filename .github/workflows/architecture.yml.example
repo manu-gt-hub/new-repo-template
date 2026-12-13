@@ -1,0 +1,28 @@
+name: Architecture radar
+
+# To enable: rename this file to architecture.yml, fill architecture.yml (the profile at the
+# repository root) and set the repository variable ARCHITECTURE_ENABLED=true. Kept as .example
+# because GitHub resolves the reusable workflow below when it reads the file, before any `if:`:
+# in a repository that cannot use manu-gt-hub/governance-hub (e.g. a public one, while the hub
+# is private) every run fails with "workflow was not found".
+# Monthly on purpose: the radar is for reflection, not a gate on every pull request.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "29 6 1 * *"   # monthly re-check against the catalog (1st of the month, 06:29 UTC)
+  repository_dispatch:
+    types: [architecture-catalog-updated]   # sent by governance-hub when the catalog changes
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  evaluate:
+    if: vars.ARCHITECTURE_ENABLED == 'true'
+    uses: manu-gt-hub/governance-hub/.github/workflows/evaluate-architecture.yml@v1
+    with:
+      profile: architecture.yml
+    secrets: inherit

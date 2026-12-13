@@ -1,7 +1,7 @@
 # Compliance profile of this project.
 #
 # This file describes FACTS about the project, not the law. The legal rules live in
-# manu-gt-hub/compliance-hub and are updated there; this project is re-evaluated
+# manu-gt-hub/governance-hub (module compliance) and are updated there; this project is re-evaluated
 # automatically when they change. Edit this file only when the PROJECT changes
 # (new kind of data, AI feature, payments, hosting region, client...), in the same PR.
 #
