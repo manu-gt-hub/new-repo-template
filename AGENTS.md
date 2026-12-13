@@ -17,6 +17,7 @@ If [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) still contains `TODO`, the
 7. **Never fabricate results.** If a check fails or a step was skipped, say so with the real output.
 8. **Keep [compliance.yml](compliance.yml) and [architecture.yml](architecture.yml) true.** If a change adds or alters personal data, special categories (health, biometrics…), AI features, payments, trackers, hosting regions or third parties, update `compliance.yml` in the same PR and say so in the PR description. Likewise, if it adds or changes a component, data store, AI feature, deployment target or test type, update `architecture.yml`. Never send real personal data or client code to external services unless `evaluation.send_to_llm` is `true`.
 9. **Write everything in the repo in English** (code, docs, commits), even if the user chats in another language, unless PROJECT_CONTEXT says otherwise.
+10. **Keep [docs/runbooks/](docs/runbooks/README.md) true.** When a command, workflow, setting, deployment or failure mode changes, update the runbook in the same PR, and fill its `TODO` sections once the stack is chosen. Runbooks are for a person working without an AI assistant: exact commands and steps, never "ask the agent".
 
 ## Workflow
 
@@ -33,6 +34,7 @@ If [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) still contains `TODO`, the
 AGENTS.md                 rules for agents (this file); CLAUDE.md imports it
 docs/PROJECT_CONTEXT.md   what we build, stack, constraints, decisions
 docs/PROGRESS.md          session log + current state (newest first)
+docs/runbooks/            operate, troubleshoot and recover by hand, without AI
 docs/architecture/        architecture as Markdown + Mermaid (source of truth); slides/ for decks
 compliance.yml            compliance profile: facts about the project, read by governance-hub
 architecture.yml          architecture profile: how the project is built, read by governance-hub
