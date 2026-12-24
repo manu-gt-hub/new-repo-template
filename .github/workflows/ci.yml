@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Add the toolchain setup for your stack here (actions/setup-node, actions/setup-python…).
+      - name: CODEOWNERS names the owner of this repository (warning only)
+        run: |
+          grep -v '^#' .github/CODEOWNERS | grep -qiE "@$GITHUB_REPOSITORY_OWNER([/[:space:]]|$)" ||
+            echo "::warning file=.github/CODEOWNERS::Replace the user of the template with the owner of this repository"
+      - run: bash scripts/check.sh
